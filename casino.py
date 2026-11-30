@@ -128,9 +128,9 @@ class Blackjack:
                 game.player_turn()
                 game.dealer_turn()
 class Slot_machine:
-    def __init__(self, player):
+     def __init__(self, player):
         self.player = player
-        self.simbols = ['🍉', '🍉', '🍉', '🍉', '🍉', '🍉', '🍉', '🍒', '🍒', '🍒', '🍒', '🍒', '🍒', '🍒','🍇', '🍇', '🍇', '🍇', '🍇', '🍇', '🍇',  '🍋', '🍋', '🍋', '🍋', '🍋', '🍋', '🍋', '💰', '💰', '💰']
+        self.simbols = ['🍉', '🍉', '🍉', '🍉',  '🍒', '🍒', '🍒', '🍒', '🍇', '🍇', '🍇', '🍇',  '🍋', '🍋', '🍋', '🍋',  '💰', '💰', '💰']
         self.trail_1 = []
         self.trail_2 = []
         self.trail_3 = []
@@ -139,8 +139,25 @@ class Slot_machine:
             if 0 < self.bet <= self.player.credits:
                 break
             print("Enter a valid bet")
-        self.player.substract_credits(self.bet)
-        random.shuffle()
+        self.player.substract_credits(self.bet) 
+        self.trail_1 = random.choice(self.simbols)
+        self.trail_2= random.choice(self.simbols)
+        self.trail_3= random.choice(self.simbols)
+        print(f"{self.trail_1}     {self.trail_2}     {self.trail_3}")
+        if self.trail_1 == self.trail_2:
+            if self.trail_1 == self.trail_3:
+                print('You won!!!')
+                if self.trail_3 == '💰':
+                    self.player.add_credits(3*self.bet)
+                else:
+                    self.player.add_credits(2*self.bet)
+            else: 
+                print('You lost')
+        else:
+            print('You lost')
+        print("Your balance is now:", self.player.credits, "credits")
+        input('Press enter to play again: ')
+        game=Slot_machine(self.player)
         
 class Roulette:
     pass

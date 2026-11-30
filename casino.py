@@ -23,7 +23,7 @@ class Blackjack:
         self.player.substract_credits(self.bet)
         random.shuffle(self.deck)
         for x in range(2):
-            card=self.deck.pop()         
+            card=self.deck.pop()
             self.player_hand.append(card)
         card = self.deck.pop()
         self.dealer_hand.append(card)
@@ -51,11 +51,10 @@ class Blackjack:
             aces -= 1
         return total
     def player_turn(self):
-        playerpoints= self.card_value(self.player_hand) 
+        playerpoints= self.card_value(self.player_hand)
         if playerpoints ==21:
             print("Blackjack!")
-            self.player.add_credits(2.5*self.bet)
-        else: 
+        else:
             while playerpoints<21:
                 player_action= input("Do you want to hit, stay or double? ")
                 if player_action.lower() == 'hit':
@@ -74,11 +73,12 @@ class Blackjack:
                         print(card[0],card[1])
                         playerpoints=self.card_value(self.player_hand)
                         self.player.substract_credits(self.bet)
+                        self.bet *= 2
                         break
                     else:
                         print("You don't have enough credits")
     def dealer_turn(self):
-        playerpoints= self.card_value(self.player_hand)       
+        playerpoints= self.card_value(self.player_hand)
         dealerpoints=self.card_value(self.dealer_hand)
         if playerpoints>21:
             print("You lost")
@@ -88,7 +88,7 @@ class Blackjack:
             game.player_turn()
             game.dealer_turn()
         else:
-            while playerpoints <21 and dealerpoints <=16:
+            while dealerpoints <= 16:
                 card=self.deck.pop()
                 self.dealer_hand.append(card)
                 dealerpoints = self.card_value(self.dealer_hand)
@@ -97,7 +97,7 @@ class Blackjack:
                 if dealerpoints<=16:
                     input("Press enter to check his next card: ")
             if dealerpoints>21:
-                self.player.add_credits(2*self.bet)
+                self.player.add_credits((2.5 if playerpoints == 21 and len(self.player_hand) == 2 else 2) * self.bet)
                 print("Congratulations, you won!")
                 print("Your balance is now:", self.player.credits, "credits")
                 input('Press enter to play again: ')
@@ -105,7 +105,7 @@ class Blackjack:
                 game.player_turn()
                 game.dealer_turn()
             elif playerpoints > dealerpoints:
-                self.player.add_credits(2*self.bet)
+                self.player.add_credits((2.5 if playerpoints == 21 and len(self.player_hand) == 2 else 2) * self.bet)
                 print("Congratulations, you won!")
                 print("Your balance is now:", self.player.credits, "credits")
                 input("Press enter to play again: ")
@@ -139,7 +139,7 @@ class Slot_machine:
             if 0 < self.bet <= self.player.credits:
                 break
             print("Enter a valid bet")
-        self.player.substract_credits(self.bet) 
+        self.player.substract_credits(self.bet)
         self.trail_1 = random.choice(self.simbols)
         self.trail_2= random.choice(self.simbols)
         self.trail_3= random.choice(self.simbols)
@@ -151,17 +151,17 @@ class Slot_machine:
                     self.player.add_credits(3*self.bet)
                 else:
                     self.player.add_credits(2*self.bet)
-            else: 
+            else:
                 print('You lost')
         else:
             print('You lost')
         print("Your balance is now:", self.player.credits, "credits")
         input('Press enter to play again: ')
         game=Slot_machine(self.player)
-        
+
 class Roulette:
     pass
-                    
+
 print('==============================================================================================')
 print('|                         🎰                       ♠️                              💰         |')
 print('|         🍉               Hello, Welcome to Online casino MiniGames!    🍉           🍒     |')

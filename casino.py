@@ -123,10 +123,13 @@ class Blackjack:
                 self.player.add_credits(self.bet)
                 print("There is a tie")
                 print("Your balance is now:", self.player.credits, "credits")
-                input('Press enter to play again: ')
+            menu = input('Press enter to play again or type menu to selct another game or type exit to quit: ')
+            if menu.lower() == 'menu':
+                games()
+            elif menu.lower() == 'exit':
+                exit()
+            else:
                 game=Blackjack(self.player)
-                game.player_turn()
-                game.dealer_turn()
 class Slot_machine:
      def __init__(self, player):
         self.player = player
@@ -155,10 +158,13 @@ class Slot_machine:
                 print('You lost')
         else:
             print('You lost')
-        print("Your balance is now:", self.player.credits, "credits")
-        input('Press enter to play again: ')
-        game=Slot_machine(self.player)
-
+        menu = input('Press enter to play again or type menu to selct another game or type exit to quit: ')
+        if menu.lower() == 'menu':
+            games()
+        elif menu.lower() == 'exit':
+            exit()
+        else:
+            game=Slot_machine(self.player)
 class Roulette:
         def __init__(self, player):
             self.player = player
@@ -277,8 +283,41 @@ class Roulette:
                 else: 
                     print('You lost') 
             print("Your balance is now:", self.player.credits, "credits")
-            input('Press enter to play again: ')
-            game=Roulette(self.player)
+            menu = input('Press enter to play again or type menu to selct another game or type exit to quit: ')
+            if menu.lower() == 'menu':
+                games()
+            elif menu.lower() == 'exit':
+                exit()
+            else:
+                game=Roulette(self.player)
+
+def games():
+    while True:
+            print('|                🍇                         💰                            ♠️                  |')
+            print('|                                                                                            |', end='\r')
+            game_selected = input('|                          Which game do you want to play today? ')
+            print('|    ♣️                   🎰                       🍒                         ♦️               |')
+            print('==============================================================================================')
+            if game_selected.lower() == "blackjack":
+                credits=int(input('\nHow many credits would you like to start with? '))
+                player1=Player(fname,age,credits)
+                game=Blackjack(player1)
+                game.player_turn()
+                game.dealer_turn()
+                break
+            elif game_selected.lower() == "slot_machine":
+                credits=int(input('\nHow many credits would you like to start with? '))
+                player1=Player(fname,age,credits)
+                game=Slot_machine(player1)
+                break
+            elif game_selected.lower() == "roulette":
+                credits=int(input('\nHow many credits would you like to start with? '))
+                player1=Player(fname,age,credits)
+                game=Roulette(player1)
+                break
+            else:
+                print("Invalid option. Try again\n")
+
 
 print('==============================================================================================')
 print('|                         🎰                       ♠️                              💰         |')
@@ -292,31 +331,7 @@ print('|     🍒                           🎰                             �
 print('|                                                                                            |', end='\r')
 age = int(input('|                                      Enter your age: '))
 if age >=21:
-    while True:
-        print('|                🍇                         💰                            ♠️                  |')
-        print('|                                                                                            |', end='\r')
-        game_selected = input('|                          Which game do you want to play today? ')
-        print('|    ♣️                   🎰                       🍒                         ♦️               |')
-        print('==============================================================================================')
-        if game_selected.lower() == "blackjack":
-            credits=int(input('\nHow many credits would you like to start with? '))
-            player1=Player(fname,age,credits)
-            game=Blackjack(player1)
-            game.player_turn()
-            game.dealer_turn()
-            break
-        elif game_selected.lower() == "slot_machine":
-            credits=int(input('\nHow many credits would you like to start with? '))
-            player1=Player(fname,age,credits)
-            game=Slot_machine(player1)
-            break
-        elif game_selected.lower() == "roulette":
-            credits=int(input('\nHow many credits would you like to start with? '))
-            player1=Player(fname,age,credits)
-            game=Roulette(player1)
-            break
-        else:
-            print("Invalid option. Try again\n")
+    games()
 else:
     print('==============================================================================================')
     print("\nSorry, you are under 21, you can not play.")

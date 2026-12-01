@@ -160,7 +160,26 @@ class Slot_machine:
         game=Slot_machine(self.player)
 
 class Roulette:
-    pass
+        def __init__(self, player):
+            self.player = player
+            self.numbers = [00, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36]
+            self.red = ['🔴']
+            self.black = ['⚫']
+            while True:
+                self.bet = int(input("How many credits would you like to bet? "))
+                if 0 < self.bet <= self.player.credits:
+                    break
+                print("Enter a valid bet")
+            self.player.substract_credits(self.bet) 
+            print('============================================================================================================')
+            print('|               🟢00                                                      🟢0              |')
+            print('|      🔴3   ⚫6   🔴9   🔴12   ⚫15   🔴18   🔴21   ⚫24   🔴27   🔴30   ⚫33   🔴36      | FIRST COLUMN ')
+            print('|      ⚫2   🔴5   ⚫8   ⚫11   🔴14   ⚫17   ⚫20   🔴23   ⚫26   ⚫29   🔴32   ⚫35      | SECOND COLUMN')
+            print('|      🔴1   ⚫4   🔴7   ⚫10   ⚫13   🔴16   🔴19   ⚫22   🔴25   ⚫28   ⚫31   🔴34      | THIRD COLUMN')
+            print('|    [       FIRST 12        ]   [       SECOND 12        ]    [       THIRD 12        ]   |')
+            print('|     [ 1 to 18 ]    [ EVEN ]     [ RED 🔴]   [ BLACK ⚫]       [ ODD ]    [ 19 TO 36 ]    |')
+            print('============================================================================================================')
+            
 
 print('==============================================================================================')
 print('|                         🎰                       ♠️                              💰         |')

@@ -1,3 +1,6 @@
+#Our goal was to build an interactive Python program that applies what we learned in class.
+#In this programm you could play 3 differents minigames from a casino: Blackjack, Roulette and Slot_machine
+
 class Player:
     def __init__(self, fname, age, credits):
         self.fname= fname
@@ -82,11 +85,6 @@ class Blackjack:
         dealerpoints=self.card_value(self.dealer_hand)
         if playerpoints>21:
             print("You lost")
-            print("Your balance is now:", self.player.credits, "credits")
-            input("Press enter to play again: ")
-            game=Blackjack(self.player)
-            game.player_turn()
-            game.dealer_turn()
         else:
             while dealerpoints <= 16:
                 card=self.deck.pop()
@@ -107,16 +105,16 @@ class Blackjack:
             elif dealerpoints == playerpoints:
                 self.player.add_credits(self.bet)
                 print("There is a tie")
-            print("Your balance is now:", self.player.credits , "credits")
-            menu = input('Press enter to play again or type menu to selct another game or type exit to quit: ')
-            if menu.lower() == 'menu':
-                games()
-            elif menu.lower() == 'exit':
-                exit()
-            else:
-                game=Blackjack(self.player)
-                game.player_turn()
-                game.dealer_turn()
+        print("Your balance is now:", self.player.credits , "credits")
+        menu = input('Press enter to play again or type menu to selct another game or type exit to quit: ')
+        if menu.lower() == 'menu':
+            games()
+        elif menu.lower() == 'exit':
+            exit()
+        else:
+            game=Blackjack(self.player)
+            game.player_turn()
+            game.dealer_turn()
 
 class Slot_machine:
      def __init__(self, player):
@@ -146,6 +144,7 @@ class Slot_machine:
                 print('You lost')
         else:
             print('You lost')
+        print("Your balance is now:", self.player.credits , "credits")
         menu = input('Press enter to play again or type menu to selct another game or type exit to quit: ')
         if menu.lower() == 'menu':
             games()

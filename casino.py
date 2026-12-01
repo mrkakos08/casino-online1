@@ -163,8 +163,19 @@ class Roulette:
         def __init__(self, player):
             self.player = player
             self.numbers = [00, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36]
-            self.red = ['🔴']
-            self.black = ['⚫']
+            self.red = [1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]
+            self.black = [2,4,6,8,10,11,13,15,17,20,22,24,26,28,29,31,33,35]
+            self.even = [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36]
+            self.odd = [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31, 33, 35]
+            self.fcolumn = [3,6,9,12,15,18,21,24,27,30,33,36]
+            self.scolumn = [2,5,8,11,14,17,20,23,26,29,32,35]
+            self.tcolumn = [1,4,7,10,13,16,19,22,25,28,31,34]
+            self.first_half = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+            self.second_half = [19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36]
+            self.f12 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+            self.s12 = [13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
+            self.t12 = [25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36]
+            self.spin = []
             while True:
                 self.bet = int(input("How many credits would you like to bet? "))
                 if 0 < self.bet <= self.player.credits:
@@ -179,7 +190,95 @@ class Roulette:
             print('|    [       FIRST 12        ]   [       SECOND 12        ]    [       THIRD 12        ]   |')
             print('|     [ 1 to 18 ]    [ EVEN ]     [ RED 🔴]   [ BLACK ⚫]       [ ODD ]    [ 19 TO 36 ]    |')
             print('============================================================================================================')
-            
+            choise = input('Select your number or option for your bet: ')
+            self.spin = random.choice(self.numbers)
+            print(self.spin)
+            if choise.lower() == 'first column':
+                if self.spin in self.fcolumn:
+                    print('You won!!!')
+                    self.player.add_credits(3*self.bet)
+                else: 
+                    print('You lost')
+            elif choise.lower() == 'second column':
+                if self.spin in self.scolumn:
+                    print('You won!!!')
+                    self.player.add_credits(3*self.bet)
+                else: 
+                    print('You lost')
+            elif choise.lower() == 'third column':
+                if self.spin in self.tcolumn:
+                    print('You won!!!')
+                    self.player.add_credits(3*self.bet)
+                else: 
+                    print('You lost')
+            elif choise.lower() == 'red':
+                if self.spin in self.red:
+                    print('You won!!!')
+                    self.player.add_credits(2*self.bet)
+                else: 
+                    print('You lost')
+            elif choise.lower() == 'black':
+                if self.spin in self.black:
+                    print('You won!!!')
+                    self.player.add_credits(2*self.bet)
+                else: 
+                    print('You lost')
+            elif choise.lower() == 'even':
+                if self.spin in self.even:
+                    print('You won!!!')
+                    self.player.add_credits(2*self.bet)
+                else: 
+                    print('You lost')
+            elif choise.lower() == 'odd':
+                if self.spin in self.odd:
+                    print('You won!!!')
+                    self.player.add_credits(2*self.bet)
+                else: 
+                    print('You lost')
+            elif choise.lower() == '1 to 18':
+                if self.spin in self.first_half:
+                    print('You won!!!')
+                    self.player.add_credits(2*self.bet)
+                else: 
+                    print('You lost')
+            elif choise.lower() == '19 to 36':
+                if self.spin in self.second_half:
+                    print('You won!!!')
+                    self.player.add_credits(2*self.bet)
+                else: 
+                    print('You lost')
+            elif choise.lower() == 'first 12':
+                if self.spin in self.f12:
+                    print('You won!!!')
+                    self.player.add_credits(3*self.bet)
+                else: 
+                    print('You lost')
+            elif choise.lower() == 'second 12':
+                if self.spin in self.s12:
+                    print('You won!!!')
+                    self.player.add_credits(3*self.bet)
+                else: 
+                    print('You lost')
+            elif choise.lower() == 'third 12':
+                if self.spin in self.t12:
+                    print('You won!!!')
+                    self.player.add_credits(3*self.bet)
+                else: 
+                    print('You lost')
+            else:
+                if choise == self.spin:
+                    print('You won!!!')
+                    if self.spin == 0:
+                        self.player.add_credits(7*self.bet)
+                    elif self.spin == 00:
+                        self.player.add_credits(7*self.bet)
+                    else:
+                        self.player.add_credits(5*self.bet)
+                else: 
+                    print('You lost') 
+            print("Your balance is now:", self.player.credits, "credits")
+            input('Press enter to play again: ')
+            game=Roulette(self.player)
 
 print('==============================================================================================')
 print('|                         🎰                       ♠️                              💰         |')

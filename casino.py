@@ -117,6 +117,7 @@ class Blackjack:
                 game=Blackjack(self.player)
                 game.player_turn()
                 game.dealer_turn()
+
 class Slot_machine:
      def __init__(self, player):
         self.player = player
@@ -152,6 +153,7 @@ class Slot_machine:
             exit()
         else:
             game=Slot_machine(self.player)
+
 class Roulette:
         def __init__(self, player):
             self.player = player
@@ -304,7 +306,6 @@ def games():
                 break
             else:
                 print("Invalid option. Try again\n")
-
 
 print('==============================================================================================')
 print('|                         🎰                       ♠️                              💰         |')

@@ -99,30 +99,15 @@ class Blackjack:
             if dealerpoints>21:
                 self.player.add_credits((2.5 if playerpoints == 21 and len(self.player_hand) == 2 else 2) * self.bet)
                 print("Congratulations, you won!")
-                print("Your balance is now:", self.player.credits, "credits")
-                input('Press enter to play again: ')
-                game=Blackjack(self.player)
-                game.player_turn()
-                game.dealer_turn()
             elif playerpoints > dealerpoints:
                 self.player.add_credits((2.5 if playerpoints == 21 and len(self.player_hand) == 2 else 2) * self.bet)
                 print("Congratulations, you won!")
-                print("Your balance is now:", self.player.credits, "credits")
-                input("Press enter to play again: ")
-                game=Blackjack(self.player)
-                game.player_turn()
-                game.dealer_turn()
             elif playerpoints < dealerpoints:
                 print("You lost")
-                print("Your balance is now:", self.player.credits , "credits")
-                input("Press enter to play again: ")
-                game=Blackjack(self.player)
-                game.player_turn()
-                game.dealer_turn()
             elif dealerpoints == playerpoints:
                 self.player.add_credits(self.bet)
                 print("There is a tie")
-                print("Your balance is now:", self.player.credits, "credits")
+            print("Your balance is now:", self.player.credits , "credits")
             menu = input('Press enter to play again or type menu to selct another game or type exit to quit: ')
             if menu.lower() == 'menu':
                 games()
@@ -130,6 +115,8 @@ class Blackjack:
                 exit()
             else:
                 game=Blackjack(self.player)
+                game.player_turn()
+                game.dealer_turn()
 class Slot_machine:
      def __init__(self, player):
         self.player = player
